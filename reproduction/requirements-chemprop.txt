@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+chemprop==2.2.1
+lightning==2.6.6
+myerson==1.0.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+rdkit==2024.9.6
+matplotlib==3.10.1
+pillow==13.0.0

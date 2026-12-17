@@ -1,106 +1,86 @@
-# MFKit: RDKit-based Monomer Featurizer
+# MFKit: Monomer Featurization Kit
 
-MFKit is a lightweight RDKit-based Python package for physically grounded and interpretable featurization of monomers for polymer informatics and Quantitative Structure–Property Relationship (QSPR) modeling.
-
-The package converts monomer SMILES strings into descriptor vectors that can be used as input features for machine learning models, data analysis, structure–property interpretation, and monomer design.
-
-MFKit expects monomer SMILES strings to contain exactly two polymerization sites marked by `*` symbols.
-
-## Citation
-
-If you use MFKit in your research, please cite the following paper:
-
-Gleb Averochkin, Yulia Kirpal, Alexander Khina, et al.
-Predicting Glass Transition Temperature of Polyimide Homopolymers and Copolymers Using Interpretable QSPR-Based Machine Learning: The MFKit Framework.  
-ChemRxiv. 15 October 2026.
-https://doi.org/10.26434/chemrxiv.15010512/v1
-
-## Features
-
-MFKit computes interpretable molecular descriptors based on RDKit and custom rule-based structural analysis, including:
-
-- classification of atoms by main-chain and side-chain membership;
-- classification of atoms by predominant intermolecular interaction type, including van der Waals, dipole-dipole, ionic, hydrogen-bond donor, aromatic carbon, and aromatic heteroatom groups;
-- van der Waals volumes of atom groups in the main and side chains;
-- SMARTS-based functional group counts in the main and side chains;
-- selected RDKit molecular descriptors;
-- chemical bond statistics for the main and side chains;
-- distance between polymerization sites estimated from RDKit-generated molecular geometry.
-
-## Dependencies
-
-- Python >= 3.10
-- RDKit
-- NumPy
-- pandas
+MFKit is a lightweight RDKit-based Python library for physically grounded,
+chemically interpretable monomer descriptors for polymer informatics.
+Version 0.2.0 generates **162 descriptors** from repeat-unit SMILES with
+exactly two polymerization sites marked by `*`. No xTB or model-training
+dependencies are required for descriptor generation.
 
 ## Installation
 
-Install directly from GitHub:
-
 ```bash
-pip install git+https://github.com/DrGlebsby/mfkit.git
+pip install git+https://github.com/DrGlebsby/mfkit.git@v0.2.0
 ```
 
+Install the latest development version by omitting `@v0.2.0`.
+Python >=3.10, RDKit, NumPy and pandas are required. The article calculations
+use Python 3.12 and RDKit 2024.9.6; their complete environment is pinned in
+`reproduction/requirements.txt`.
 
-Quick start:
------------
+## Usage
 
 ```python
-# 1) Featurization
+from mfkit import featurize, featurize_to_dict, featurize_many
 
-# To featurize a monomer, you need a SMILES string with two polymerization sites.
-# Polymerization sites must be marked by * symbols.
-smiles = '*C(C(=O)N)(C*)C'
-
-# Import the featurize function from the mfkit package.
-from mfkit import featurize
-
-# Generate descriptors for one monomer.
-print(featurize(smiles))  # Returns a dictionary of feature : value.
-
-# You can also generate a dictionary with full human-readable descriptor names.
-from mfkit import featurize_to_dict
-
-print(featurize_to_dict(smiles))  # Returns a dictionary of full descriptor name : value.
-
-
-# 2) Batch featurization
-
-# To featurize multiple monomers, use featurize_many.
-from mfkit import featurize_many
-
-smiles_list = [
-    '*C(C(=O)N)(C*)C',
-    '*CC*',
-    'FC(C(C(F)(F)F)(c1ccc2c(c1)C(=O)N(C2=O)c1ccc(cc1)OCCOCCOCCOc1ccc(cc1)N1C(=O)c2c(C1=O)cc(cc2)*)*)(F)F'
-]
-
-features_df = featurize_many(smiles_list)
-
-print(features_df)  # Returns a pandas DataFrame with SMILES and descriptor columns.
-
-
-# 3) Featurization from a pandas DataFrame
-
-import pandas as pd
-
-df = pd.DataFrame({
-    'SMILES-Polymer': [
-        '*C(C(=O)N)(C*)C',
-        '*CC*',
-        'FC(C(C(F)(F)F)(c1ccc2c(c1)C(=O)N(C2=O)c1ccc(cc1)OCCOCCOCCOc1ccc(cc1)N1C(=O)c2c(C1=O)cc(cc2)*)*)(F)F'
-    ]
-})
-
-features_df = featurize_many(df['SMILES-Polymer'])
-
-# Combine the original dataframe with calculated descriptors.
-result = pd.concat(
-    [df.reset_index(drop=True), features_df.drop(columns=['SMILES'])],
-    axis=1
-)
-
-print(result)
+features = featurize('*C(C(=O)N)(C*)C')  # dict: descriptor name -> value
+definitions = featurize_to_dict('*C(C(=O)N)(C*)C')
+table = featurize_many(['*C(C(=O)N)(C*)C', '*CC*'])
 ```
 
+Batch results include a `SMILES` column; structures that cannot be featurized
+receive NaN descriptor values. Single-structure failures raise an exception.
+
+## Structural definitions
+
+The main chain is the shortest graph path between the two polymerization
+sites, expanded by its immediate one-bond neighbours. All remaining atoms
+belong to side chains. MFKit calculates corrected atomic van der Waals
+volumes, classifies atoms by element and predominant interaction type, counts
+SMARTS-defined functional groups and fragments, and calculates chain-specific
+bond fractions and selected RDKit descriptors. A functional-group match is
+assigned to the chain containing the majority of its atoms.
+
+Total repeat-unit volume is `main_chain_volume + side_chain_volume`.
+`RingCount` is the RDKit ring count. `NumRotatableBonds` is the RDKit count
+**plus one**, following the repeat-unit convention used in this study.
+The corresponding fraction uses the implemented MFKit bond-count convention.
+
+The complete [descriptor dictionary](docs/feature_definitions.csv) gives
+programmatic names, English definitions and units. It is also distributed
+inside the Python package. The [35 Ridge-selected descriptors](docs/table2_selected_features.csv)
+correspond to Table 2 of the revised manuscript. Programmatic names retain
+the spellings used by the calculation files.
+
+## Data and reproduction of the article
+
+- [Dataset 1](Dataset_1.csv): 1213 DSC-measured polyimide homopolymer records,
+  compiled from [Zhang et al.](https://doi.org/10.1021/acs.jpcb.4c00756).
+- [Dataset 2](Dataset_2.csv): 72 literature-based random copolyimide records
+  with source information.
+- [Dataset 3](Dataset_3.csv): parent PEI 0 and 12 experimental copolymers.
+- Data archive: [Zenodo DOI 10.5281/zenodo.25192884](https://doi.org/10.5281/zenodo.25192884).
+- [Reproduction instructions](reproduction/README.md) and [methods](reproduction/METHODS.md):
+  descriptor calculation, filtering, nested selection, model comparison,
+  DML, SHAP, Chemprop D-MPNN/Myerson analysis, copolymer predictions and figures.
+- [Article result tables](article_results/).
+- [Saved final GPR](pretrained/GPR_final.joblib): trained on all 1213 structures
+  with the final Ridge35 subset. See [prediction instructions](pretrained/README.md).
+
+The reproduction imports this library; descriptor generation and its
+human-readable definitions share one implementation. Install the separate
+reproduction environments only when model training or interpretation is needed.
+Figures 1 and 11 are author-prepared illustrations; the other article figures
+are generated by the scripts.
+
+## Citation
+
+The preprint introducing this application is available at
+[ChemRxiv](https://doi.org/10.26434/chemrxiv.15010512/v1).
+The revised study is titled *From Polyimide Homopolymers to Random Copolymers:
+Predicting Glass Transition Temperatures and Guiding Copolymer Design with
+MFKit Descriptors*. Code version: **v0.2.0**.
+
+## License
+
+Code: [Apache License 2.0](LICENSE.txt). Dataset provenance is recorded in the
+CSV files and the Zenodo deposit.

@@ -1,0 +1,16 @@
+[
+  {
+    "series": "Series 1",
+    "x_axis_label": "Molar fraction of rigid component 1 (%)",
+    "Source": "https://doi.org/10.1134/S1560090425600718",
+    "smiles_1": "*N1C(=O)C2=CC(=CC=C2C1=O)OC3=CC=C(C=C3)C(C)(C)C4=CC=C(C=C4)OC(=CC=C6(C7(=O)))C=C6C(=O)N7C8=CC=C(C=C8)CC(C=C9)=CC=C9*",
+    "smiles_2": "*N1C(=O)C2=CC(=CC=C2C1=O)C(=O)C(=CC=C3(C4(=O)))C=C3C(=O)N4C5=CC=C(C=C5)CC(C=C6)=CC=C6*"
+  },
+  {
+    "series": "Series 2",
+    "x_axis_label": "Molar fraction of rigid component 2 (%)",
+    "Source": "https://doi.org/10.1134/S1560090425600718",
+    "smiles_1": "*N1C(=O)C2=CC(=CC=C2C1=O)OC3=CC=C(C=C3)C(C)(C)C4=CC=C(C=C4)OC(=CC=C6(C7(=O)))C=C6C(=O)N7C8=CC=C(C=C8)CC(C=C9)=CC=C9*",
+    "smiles_2": "*N1C(=O)C2=CC(=C3C=C2C1=O)C(=O)N(C3(=O))C4=CC=C(C=C4)CC(C=C5)=CC=C5*"
+  }
+]

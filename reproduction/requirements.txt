@@ -1,0 +1,26 @@
+# Tested on CPython 3.12 / Windows x64. Keep NumPy <2 for AutoGPR.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+rdkit==2024.9.6
+xgboost==3.0.0
+# Original author implementation; version 0.0.2, pinned to public source commit.
+autogpr @ git+https://github.com/IvanBespalov64/autogpr.git@9cd4a3f5fff25832f58c7f2235ff181eae436579
+gpflow==2.9.2
+tensorflow==2.19.0
+tensorflow-probability==0.25.0
+tf-keras==2.19.0
+shap==0.48.0
+econml==0.16.0
+matplotlib==3.10.1
+contourpy==1.3.1
+numba==0.61.2
+llvmlite==0.44.0
+statsmodels==0.14.4
+joblib==1.4.2
+psutil==7.0.0
+tqdm==4.67.1
+threadpoolctl==3.6.0
+openpyxl==3.1.5
+requests==2.32.3

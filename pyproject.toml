@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mfkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "RDKit-based interpretable monomer featurizer for polymer informatics"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,3 +19,5 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+[tool.setuptools.package-data]
+mfkit = ["feature_definitions.csv"]

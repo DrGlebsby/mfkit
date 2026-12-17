@@ -1,0 +1,36 @@
+﻿rank,feature,definition,unit
+1,rotatable_bond_fraction,Fraction of rotatable bonds,dimensionless
+2,NumRotatableBonds,Number of rotatable bonds (RDKit count plus one),count
+3,arc_feature_main,Fraction of VdW volume of main chain occupied by aromatic carbon atoms,dimensionless
+4,ester_main,Number of ester fragments in main chain,count
+5,N_main_dipole_volume,"VdW volume of main chain, occupied by nitrogen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+6,secondary_amide_main,Number of secondary amide fragments in main chain,count
+7,H_side_h_donor_volume,"VdW volume of side chain, occupied by hydrogen atoms initiating hydrogen bonds (Å³)",Å³
+8,main_double_bond_fraction,Fraction of double bonds in main chain,dimensionless
+9,dipole_feature_main,Fraction of VdW volume of main chain occupied by atoms with predominant dipole-dipole intermolecular interaction,dimensionless
+10,alyphatic_carbon_side,Number of sp3-hybridized carbon atoms in side chain,count
+11,RingCount,Number of rings,count
+12,side_aromatic_bond_fraction,Fraction of aromatic bonds in side chain,dimensionless
+13,H_main_h_donor_volume,"VdW volume of main chain, occupied by hydrogen atoms initiating hydrogen bonds (Å³)",Å³
+14,C_side_VdW_volume,"VdW volume of side chain, occupied by carbon atoms with predominant VdW intermolecular interaction (Å³)",Å³
+15,main_aromatic_bond_fraction,Fraction of aromatic bonds in main chain,dimensionless
+16,phthalimide_main,Number of phthalimide fragments in main chain,count
+17,C_main_arc_volume,"VdW volume of main chain, occupied by aromatic carbon atoms (Å³)",Å³
+18,N_side_arhet_volume,"VdW volume of side chain, occupied by aromatic nitrogen atoms (Å³)",Å³
+19,arc_feature_side,Fraction of VdW volume of side chain occupied by aromatic carbon atoms,dimensionless
+20,H_main_VdW_volume,"VdW volume of main chain, occupied by hydrogen atoms with predominant VdW intermolecular interaction (Å³)",Å³
+21,main_chain_volume,VdW volume of main chain (Å³),Å³
+22,arhet_feature_main,Fraction of VdW volume of main chain occupied by aromatic heteroatoms,dimensionless
+23,sulfone_main,Number of sulfone fragments in main chain,count
+24,benzene_side,Number of benzene fragments in side chain,count
+25,tpsa,Topological polar surface area (Å²),Å²
+26,H_main,Number of hydrogen atoms in main chain,count
+27,ether_main,Number of ether fragments in main chain,count
+28,tertiary_amine_main,Number of tertiary amine fragments in main chain,count
+29,C_main_VdW_volume,"VdW volume of main chain, occupied by carbon atoms with predominant VdW intermolecular interaction (Å³)",Å³
+30,S_main_dipole_volume,"VdW volume of main chain, occupied by sulfur atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+31,O_side_dipole_volume,"VdW volume of side chain, occupied by oxygen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+32,N_side_dipole_volume,"VdW volume of side chain, occupied by nitrogen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+33,P_main_dipole_volume,"VdW volume of main chain, occupied by phosphorus atoms (Å³)",Å³
+34,side_chain_volume,VdW volume of side chain (Å³),Å³
+35,pyridine_main,Number of pyridine fragments in main chain,count

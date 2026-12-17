@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "jobs": 4,
+  "top_k": 35,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "ridge_folds": 3,
+  "ridge_alpha_points": 61,
+  "rf_trees": 100,
+  "preferred_correlation_removals": [
+    "F_side",
+    "N_main_h_donor_volume",
+    "aniline_main",
+    "h_donor_feature_main",
+    "HeavyAtomCount",
+    "triphenylphosphine_main",
+    "main_single_bond_fraction"
+  ],
+  "xgb_grid": [
+    {
+      "max_depth": 3,
+      "n_estimators": 300
+    },
+    {
+      "max_depth": 3,
+      "n_estimators": 500
+    },
+    {
+      "max_depth": 4,
+      "n_estimators": 300
+    },
+    {
+      "max_depth": 4,
+      "n_estimators": 500
+    },
+    {
+      "max_depth": 5,
+      "n_estimators": 300
+    },
+    {
+      "max_depth": 5,
+      "n_estimators": 500
+    }
+  ],
+  "dml_folds": 5,
+  "dml_trees": 500,
+  "shap_seed": 43,
+  "shap_background": 100,
+  "shap_samples": 500,
+  "shap_nsamples": 500,
+  "shap_l1_reg": 0.0,
+  "dpi": 600
+}

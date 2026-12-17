@@ -1,0 +1,163 @@
+﻿feature,definition,unit
+Br_main_dipole_volume,"VdW volume of main chain, occupied by bromine atoms (Å³)",Å³
+Br_side_dipole_volume,"VdW volume of side chain, occupied by bromine atoms (Å³)",Å³
+C_main_arc_volume,"VdW volume of main chain, occupied by aromatic carbon atoms (Å³)",Å³
+C_main_VdW_volume,"VdW volume of main chain, occupied by carbon atoms with predominant VdW intermolecular interaction (Å³)",Å³
+C_side_arc_volume,"VdW volume of side chain, occupied by aromatic carbon atoms (Å³)",Å³
+C_side_VdW_volume,"VdW volume of side chain, occupied by carbon atoms with predominant VdW intermolecular interaction (Å³)",Å³
+Cl_main_dipole_volume,"VdW volume of main chain, occupied by chlorine atoms (Å³)",Å³
+Cl_side_dipole_volume,"VdW volume of side chain, occupied by chlorine atoms (Å³)",Å³
+F_main_dipole_volume,"VdW volume of main chain, occupied by fluorine atoms (Å³)",Å³
+F_side_dipole_volume,"VdW volume of side chain, occupied by fluorine atoms (Å³)",Å³
+FractionCSP3,Fraction of sp3-hybridized carbon atoms,dimensionless
+H_main_h_donor_volume,"VdW volume of main chain, occupied by hydrogen atoms initiating hydrogen bonds (Å³)",Å³
+H_main_VdW_volume,"VdW volume of main chain, occupied by hydrogen atoms with predominant VdW intermolecular interaction (Å³)",Å³
+H_side_h_donor_volume,"VdW volume of side chain, occupied by hydrogen atoms initiating hydrogen bonds (Å³)",Å³
+H_side_VdW_volume,"VdW volume of side chain, occupied by hydrogen atoms with predominant VdW intermolecular interaction (Å³)",Å³
+HeavyAtomCount,Number of heavy atoms,count
+N_main_dipole_volume,"VdW volume of main chain, occupied by nitrogen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+N_main_arhet_volume,"VdW volume of main chain, occupied by aromatic nitrogen atoms (Å³)",Å³
+N_main_h_donor_volume,"VdW volume of main chain, occupied by nitrogen atoms bonded to hydrogen (Å³)",Å³
+N_side_dipole_volume,"VdW volume of side chain, occupied by nitrogen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+N_side_arhet_volume,"VdW volume of side chain, occupied by aromatic nitrogen atoms (Å³)",Å³
+N_side_h_donor_volume,"VdW volume of side chain, occupied by nitrogen atoms bonded to hydrogen (Å³)",Å³
+Na_side_cation_volume,"VdW volume of side chain, occupied by sodium cations (Å³)",Å³
+O_main_dipole_volume,"VdW volume of main chain, occupied by oxygen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+O_main_anion_volume,"VdW volume of main chain, occupied by negatively charged oxygen atoms (Å³)",Å³
+O_main_arhet_volume,"VdW volume of main chain, occupied by aromatic oxygen atoms (Å³)",Å³
+O_main_h_donor_volume,"VdW volume of main chain, occupied by oxygen atoms bonded to hydrogen (Å³)",Å³
+O_side_dipole_volume,"VdW volume of side chain, occupied by oxygen atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+O_side_anion_volume,"VdW volume of side chain, occupied by negatively charged oxygen atoms (Å³)",Å³
+O_side_arhet_volume,"VdW volume of side chain, occupied by aromatic oxygen atoms (Å³)",Å³
+O_side_h_donor_volume,"VdW volume of side chain, occupied by oxygen atoms bonded to hydrogen (Å³)",Å³
+P_main_dipole_volume,"VdW volume of main chain, occupied by phosphorus atoms (Å³)",Å³
+P_side_dipole_volume,"VdW volume of side chain, occupied by phosphorus atoms (Å³)",Å³
+S_main_dipole_volume,"VdW volume of main chain, occupied by sulfur atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+S_main_arhet_volume,"VdW volume of main chain, occupied by aromatic sulfur atoms (Å³)",Å³
+S_side_dipole_volume,"VdW volume of side chain, occupied by sulfur atoms with predominant dipole-dipole intermolecular interaction (Å³)",Å³
+S_side_arhet_volume,"VdW volume of side chain, occupied by aromatic sulfur atoms (Å³)",Å³
+Si_main_dipole_volume,"VdW volume of main chain, occupied by silicon atoms (Å³)",Å³
+Si_side_dipole_volume,"VdW volume of side chain, occupied by silicon atoms (Å³)",Å³
+anion_feature_main,Fraction of VdW volume of main chain occupied by negatively charged atoms,dimensionless
+anion_feature_side,Fraction of VdW volume of side chain occupied by negatively charged atoms,dimensionless
+acetylenic_carbon_main,Number of sp-hybridized carbon atoms in main chain,count
+acetylenic_carbon_side,Number of sp-hybridized carbon atoms in side chain,count
+alyphatic_carbon_main,Number of sp3-hybridized carbon atoms in main chain,count
+alyphatic_carbon_side,Number of sp3-hybridized carbon atoms in side chain,count
+anhydride_main,Number of anhydride fragments in main chain,count
+anhydride_side,Number of anhydride fragments in side chain,count
+aniline_main,Number of aniline fragments in main chain,count
+aniline_side,Number of aniline fragments in side chain,count
+arc_feature_main,Fraction of VdW volume of main chain occupied by aromatic carbon atoms,dimensionless
+arc_feature_side,Fraction of VdW volume of side chain occupied by aromatic carbon atoms,dimensionless
+arhet_feature_main,Fraction of VdW volume of main chain occupied by aromatic heteroatoms,dimensionless
+arhet_feature_side,Fraction of VdW volume of side chain occupied by aromatic heteroatoms,dimensionless
+benzene_main,Number of benzene fragments in main chain,count
+benzene_side,Number of benzene fragments in side chain,count
+cation_feature_main,Fraction of VdW volume of main chain occupied by positively charged atoms,dimensionless
+cation_feature_side,Fraction of VdW volume of side chain occupied by positively charged atoms,dimensionless
+carbamate_main,Number of carbamate fragments in main chain,count
+carbamate_side,Number of carbamate fragments in side chain,count
+carboxilic_acid_main,Number of carboxylic acid fragments in main chain,count
+carboxilic_acid_side,Number of carboxylic acid fragments in side chain,count
+ester_main,Number of ester fragments in main chain,count
+ester_side,Number of ester fragments in side chain,count
+ether_main,Number of ether fragments in main chain,count
+ether_side,Number of ether fragments in side chain,count
+rotatable_bond_fraction,Fraction of rotatable bonds,dimensionless
+furan_main,Number of furan fragments in main chain,count
+furan_side,Number of furan fragments in side chain,count
+h_donor_feature_main,Fraction of VdW volume of main chain occupied by H-bond donor groups,dimensionless
+h_donor_feature_side,Fraction of VdW volume of side chain occupied by H-bond donor groups,dimensionless
+hydroxyl_main,Number of hydroxyl groups in main chain,count
+hydroxyl_side,Number of hydroxyl groups in side chain,count
+imide_main,Number of imide fragments in main chain,count
+imide_side,Number of imide fragments in side chain,count
+log_p,LogP,dimensionless
+main_aromatic_bond_fraction,Fraction of aromatic bonds in main chain,dimensionless
+main_chain_volume,VdW volume of main chain (Å³),Å³
+main_double_bond_fraction,Fraction of double bonds in main chain,dimensionless
+main_single_bond_fraction,Fraction of single bonds in main chain,dimensionless
+main_triple_bond_fraction,Fraction of triple bonds in main chain,dimensionless
+metal_main,Number of metal atoms in main chain,count
+metal_side,Number of metal atoms in side chain,count
+mol_mass,Molecular weight (g/mol),dimensionless
+nitrile_main,Number of nitrile fragments in main chain,count
+nitrile_side,Number of nitrile fragments in side chain,count
+nitro_ester_main,Number of nitro ester fragments in main chain,count
+nitro_ester_side,Number of nitro ester fragments in side chain,count
+nitro_main,Number of nitro groups in main chain,count
+nitro_side,Number of nitro groups in side chain,count
+dipole_feature_main,Fraction of VdW volume of main chain occupied by atoms with predominant dipole-dipole intermolecular interaction,dimensionless
+dipole_feature_side,Fraction of VdW volume of side chain occupied by atoms with predominant dipole-dipole intermolecular interaction,dimensionless
+phenol_main,Number of phenol fragments in main chain,count
+phenol_side,Number of phenol fragments in side chain,count
+phosphoric_ester_main,Number of phosphate ester fragments in main chain,count
+phosphoric_ester_side,Number of phosphate ester fragments in side chain,count
+phthalimide_main,Number of phthalimide fragments in main chain,count
+phthalimide_side,Number of phthalimide fragments in side chain,count
+po3_derivative_main,Number of PO3-derivative fragments in main chain,count
+po3_derivative_side,Number of PO3-derivative fragments in side chain,count
+phosphoric_acid_main,Number of phosphoric acid fragments in main chain,count
+phosphoric_acid_side,Number of phosphoric acid fragments in side chain,count
+primary_amide_main,Number of primary amide fragments in main chain,count
+primary_amide_side,Number of primary amide fragments in side chain,count
+primary_amine_main,Number of primary amine fragments in main chain,count
+primary_amine_side,Number of primary amine fragments in side chain,count
+pyridine_main,Number of pyridine fragments in main chain,count
+pyridine_side,Number of pyridine fragments in side chain,count
+pyrrole_main,Number of pyrrole fragments in main chain,count
+pyrrole_side,Number of pyrrole fragments in side chain,count
+secondary_amide_main,Number of secondary amide fragments in main chain,count
+secondary_amide_side,Number of secondary amide fragments in side chain,count
+secondary_amine_main,Number of secondary amine fragments in main chain,count
+secondary_amine_side,Number of secondary amine fragments in side chain,count
+sic2o2_main,Number of SiC2O2-derivative fragments in main chain,count
+sic2o2_side,Number of SiC2O2-derivative fragments in side chain,count
+sic3o_main,Number of SiC3O-derivative fragments in main chain,count
+sic3o_side,Number of SiC3O-derivative fragments in side chain,count
+sic4_main,Number of SiC4-derivative fragments in main chain,count
+sic4_side,Number of SiC4-derivative fragments in side chain,count
+side_aromatic_bond_fraction,Fraction of aromatic bonds in side chain,dimensionless
+side_chain_volume,VdW volume of side chain (Å³),Å³
+side_double_bond_fraction,Fraction of double bonds in side chain,dimensionless
+side_single_bond_fraction,Fraction of single bonds in side chain,dimensionless
+side_triple_bond_fraction,Fraction of triple bonds in side chain,dimensionless
+silicon_main,Number of silicon atoms in main chain,count
+silicon_side,Number of silicon atoms in side chain,count
+sodium_salt_main,Number of sodium salt fragments in main chain,count
+sodium_salt_side,Number of sodium salt fragments in side chain,count
+sulfide_main,Number of sulfide fragments in main chain,count
+sulfide_side,Number of sulfide fragments in side chain,count
+sulfonamide_main,Number of sulfonamide fragments in main chain,count
+sulfonamide_side,Number of sulfonamide fragments in side chain,count
+sulfonate_main,Number of sulfonate fragments in main chain,count
+sulfonate_side,Number of sulfonate fragments in side chain,count
+sulfone_main,Number of sulfone fragments in main chain,count
+sulfone_side,Number of sulfone fragments in side chain,count
+tertiary_amide_main,Number of tertiary amide fragments in main chain,count
+tertiary_amide_side,Number of tertiary amide fragments in side chain,count
+tertiary_amine_main,Number of tertiary amine fragments in main chain,count
+tertiary_amine_side,Number of tertiary amine fragments in side chain,count
+tetrahydropyran_main,Number of tetrahydropyran fragments in main chain,count
+tetrahydropyran_side,Number of tetrahydropyran fragments in side chain,count
+thiophene_main,Number of thiophene fragments in main chain,count
+thiophene_side,Number of thiophene fragments in side chain,count
+tpsa,Topological polar surface area (Å²),Å²
+triphenylphosphine_main,Number of triphenylphosphine fragments in main chain,count
+triphenylphosphine_side,Number of triphenylphosphine fragments in side chain,count
+urea_main,Number of urea fragments in main chain,count
+urea_side,Number of urea fragments in side chain,count
+vinylic_carbon_main,Number of sp2-hybridized carbon atoms in main chain,count
+vinylic_carbon_side,Number of sp2-hybridized carbon atoms in side chain,count
+H_main,Number of hydrogen atoms in main chain,count
+H_side,Number of hydrogen atoms in side chain,count
+Cl_main,Number of chlorine atoms in main chain,count
+Cl_side,Number of chlorine atoms in side chain,count
+Br_main,Number of bromine atoms in main chain,count
+Br_side,Number of bromine atoms in side chain,count
+F_main,Number of fluorine atoms in main chain,count
+F_side,Number of fluorine atoms in side chain,count
+distance_between_polymerization_sites,Distance between polymerization sites (Å),Å
+RingCount,Number of rings,count
+NumRotatableBonds,Number of rotatable bonds (RDKit count plus one),count
