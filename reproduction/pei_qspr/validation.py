@@ -2,6 +2,8 @@
 import joblib
 import numpy as np
 import pandas as pd
+import mfkit._core as mfkit_core
+import mfkit.featurizer as mfkit_featurizer
 from .common import ROOT,RESULTS,config,read,write,load,save,sha,score,identity
 from .featurizer import DESCRIPTORS,featurize
 from .aggregation import aggregate_descriptors
@@ -18,7 +20,13 @@ def run():
     mol=data[['mol_%_1','mol_%_2']].to_numpy(dtype=float)/100
     assert np.all(mol>=0) and np.allclose(mol.sum(axis=1),1,atol=1e-12,rtol=0)
     smiles=list(dict.fromkeys(data.smiles_1.tolist()+data.smiles_2.tolist()))
-    identity('validation',[ROOT/'data/Dataset_2.csv',model_path,ROOT/'pei_qspr/validation.py',ROOT/'pei_qspr/aggregation.py',ROOT/'pei_qspr/featurizer.py',__import__('mfkit._core',fromlist=['']).__file__])
+    identity(
+        'validation',
+        [ROOT/'data/Dataset_2.csv', model_path, ROOT/'pei_qspr/validation.py',
+         ROOT/'pei_qspr/aggregation.py', ROOT/'pei_qspr/featurizer.py'],
+        package_files={'mfkit._core': mfkit_core.__file__,
+                       'mfkit.featurizer': mfkit_featurizer.__file__},
+    )
     descriptor_path=out/'component_descriptors.csv'
     if descriptor_path.exists():comp=read(descriptor_path,index_col='SMILES')
     else:

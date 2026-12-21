@@ -35,11 +35,13 @@ def inputs():
     y=read(RESULTS/'preparation/target.csv',index_col='source_row_id').iloc[:,0]
     assert X.index.equals(y.index) and X.shape==(1213,162)
     return X,y
-def identity(stage,paths):
+def identity(stage, paths, *, package_files=None):
     stamp=RESULTS/stage/'identity.json'
     data={'configuration':config(),'inputs':{str(Path(p).relative_to(ROOT)):sha(p) for p in paths},
           'common_code_sha256':sha(Path(__file__)),
           'versions':{p:importlib.metadata.version(p) for p in ['numpy','pandas','scikit-learn','rdkit','xgboost','autogpr','gpflow','tensorflow','shap','econml']}}
+    if package_files:
+        data['installed_sources'] = {name: sha(path) for name, path in package_files.items()}
     if stamp.exists() and load(stamp)!=data:raise ValueError(f'Inputs or code changed for {stage}; choose a fresh results directory or restore the original files.')
     save(stamp,data)
     return data

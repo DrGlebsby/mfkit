@@ -13,11 +13,12 @@ def run_dml():
 def run_explanation():
     X,y=inputs();out=RESULTS/'homopolymer'
     bundle=load_final();X=X[bundle['features']]
-    identity('interpretation',[MODEL_PATH,RESULTS/'preparation/descriptors.csv',ROOT/'pei_qspr/explanation.py',ROOT/'pei_qspr/interpretation.py',ROOT/'pei_qspr/fast_mean.py'])
+    background_path = ROOT/'data/shap_background_centroids.csv'
+    identity('interpretation',[MODEL_PATH,RESULTS/'preparation/descriptors.csv',ROOT/'pei_qspr/explanation.py',ROOT/'pei_qspr/interpretation.py',ROOT/'pei_qspr/fast_mean.py',background_path])
     if not (out/'tables/shap_metadata.json').exists():
         fast=CachedGPMean(bundle['model'],X)
         save(out/'tables/shap_prediction_verification.json',fast.verification)
-        run_shap(fast,X,X,out,config())
+        run_shap(fast,X,X,out,config(),background_centroids=read(background_path))
     meta=load(out/'tables/shap_metadata.json')
     assert meta['features']==bundle['features'] and meta['n_explanation_population']==1213
     samples=read(out/'tables/shap_sample_features.csv');add=read(out/'tables/shap_additivity.csv')

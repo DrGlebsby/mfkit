@@ -2,17 +2,17 @@
 
 MFKit is a lightweight RDKit-based Python library for physically grounded,
 chemically interpretable monomer descriptors for polymer informatics.
-Version 0.2.0 generates **162 descriptors** from repeat-unit SMILES with
+Version 0.2.1 generates **162 descriptors** from repeat-unit SMILES with
 exactly two polymerization sites marked by `*`. No xTB or model-training
 dependencies are required for descriptor generation.
 
 ## Installation
 
 ```bash
-pip install git+https://github.com/DrGlebsby/mfkit.git@v0.2.0
+pip install git+https://github.com/DrGlebsby/mfkit.git@v0.2.1
 ```
 
-Install the latest development version by omitting `@v0.2.0`.
+Install the latest development version by omitting `@v0.2.1`.
 Python >=3.10, RDKit, NumPy and pandas are required. The article calculations
 use Python 3.12 and RDKit 2024.9.6; their complete environment is pinned in
 `reproduction/requirements.txt`.
@@ -78,7 +78,7 @@ The preprint introducing this application is available at
 [ChemRxiv](https://doi.org/10.26434/chemrxiv.15010512/v1).
 The revised study is titled *From Polyimide Homopolymers to Random Copolymers:
 Predicting Glass Transition Temperatures and Guiding Copolymer Design with
-MFKit Descriptors*. Code version: **v0.2.0**.
+MFKit Descriptors*. Code version: **v0.2.1**.
 
 ## License
 

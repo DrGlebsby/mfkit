@@ -134,14 +134,14 @@ def run_causal(X: pd.DataFrame, y: pd.Series, out: Path, cfg: dict) -> None:
 
 def run_shap(
     model, X_background: pd.DataFrame, X_explain: pd.DataFrame,
-    out: Path, cfg: dict,
+    out: Path, cfg: dict, *, background_centroids: pd.DataFrame,
 ) -> None:
     """Explain model.predict(array) using weighted k-means Kernel SHAP.
 
     Caller chooses background and explanation populations explicitly. Both
     frames must use the model's input columns in their training order and
-    already contain finite numeric model inputs. Weighted DenseData from
-    shap.kmeans is passed intact to KernelExplainer, retaining cluster weights.
+    already contain finite numeric model inputs. The supplied k-means centres
+    and their cluster weights are the background used in the article.
     """
     import shap
 
@@ -163,6 +163,12 @@ def run_shap(
     batch_size = int(cfg.get("shap_prediction_batch", 2048))
     if min(k, n, nsamples, batch_size) < 1:
         raise ValueError("SHAP cluster, sample and prediction batch counts must be positive")
+    if list(background_centroids.columns) != [*X_background.columns, 'cluster_weight'] or len(background_centroids) != k:
+        raise ValueError('SHAP background does not match the descriptor order or cluster count')
+    centers = background_centroids.loc[:, X_background.columns].to_numpy(dtype=float)
+    weights = background_centroids['cluster_weight'].to_numpy(dtype=float, copy=True)
+    if not np.isfinite(centers).all() or not np.isfinite(weights).all() or (weights <= 0).any() or not np.isclose(weights.sum(), 1):
+        raise ValueError('Expected finite SHAP centres and positive normalized cluster weights')
     positions = pd.Series(np.arange(len(X_explain))).sample(n=n, random_state=seed).to_numpy()
     samples = X_explain.iloc[positions].copy()
     pd.DataFrame({"row_position": positions, "source_index": samples.index}).to_csv(
@@ -194,10 +200,9 @@ def run_shap(
     previous_state = np.random.get_state()
     np.random.seed(seed)
     try:
-        background = shap.kmeans(X_background, k=k)
-        pd.DataFrame(background.data, columns=X_background.columns).assign(
-            cluster_weight=np.asarray(background.weights)
-        ).to_csv(tables / "shap_background_centroids.csv", index=False)
+        from shap.utils._legacy import DenseData
+        background = DenseData(centers, list(X_background.columns), None, weights)
+        background_centroids.to_csv(tables / 'shap_background_centroids.csv', index=False)
         explainer = shap.KernelExplainer(model=predict_batched, data=background)
         LOG.info("Kernel SHAP: %d rows, %d background clusters, nsamples=%d", n, k, nsamples)
         values = np.asarray(
@@ -241,7 +246,7 @@ def run_shap(
             "nsamples": nsamples,
             "l1_reg": cfg.get("shap_l1_reg", 0.0),
             "prediction_batch_size": batch_size,
-            "background": "shap.kmeans weighted DenseData (weights preserved)",
+            "background": "archived weighted shap.kmeans centres from Dataset 1",
             "features": list(samples.columns),
             "expected_value": base,
             "additivity_passed": additive,

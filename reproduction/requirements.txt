@@ -8,6 +8,8 @@ xgboost==3.0.0
 # Original author implementation; version 0.0.2, pinned to public source commit.
 autogpr @ git+https://github.com/IvanBespalov64/autogpr.git@9cd4a3f5fff25832f58c7f2235ff181eae436579
 gpflow==2.9.2
+# GPflow 2.9.2 imports pkg_resources.
+setuptools==78.1.0
 tensorflow==2.19.0
 tensorflow-probability==0.25.0
 tf-keras==2.19.0

@@ -130,7 +130,7 @@ def fit_job(job):
     complete=path/'result.json'
     if complete.exists():
         result=load(complete)
-        if result['identity']!=identity:
+        if result['identity']!=identity or result['cpu_threads']!=_THREADS:
             raise ValueError(f'Cannot resume changed job {path}')
         return result
     started=time.perf_counter()

@@ -32,7 +32,11 @@ def merge_table3():
     return row
 
 def register_figure():
-    manifest=load(FIGURES/'manifest.json')
+    manifest_path = FIGURES/'manifest.json'
+    # On a fresh run, the later figures stage creates the manifest.
+    if not manifest_path.exists():
+        return
+    manifest=load(manifest_path)
     manifest['figures']=sorted(set(manifest['figures'])|{'figure10_dmpnn_parent_myerson'})
     manifest.setdefault('per_figure_png_dpi',{})['figure10_dmpnn_parent_myerson']=400
-    save(FIGURES/'manifest.json',manifest)
+    save(manifest_path,manifest)

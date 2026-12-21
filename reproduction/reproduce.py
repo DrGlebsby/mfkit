@@ -40,7 +40,7 @@ def main():
                 for part in ['main','fold1','fold2','fold3','fold4','fold5']:child('--stage','model','--model',name,'--part',part)
             summarize()
         elif a.stage=='dmpnn':graph('train.py','--phase','benchmark')
-        elif a.stage=='dmpnn-final':graph('train.py','--phase','final')
+        elif a.stage=='dmpnn-final':graph('train.py','--phase','final','--workers','1','--threads','1')
         elif a.stage=='dmpnn-map':graph('myerson_map.py')
         elif a.stage=='final':
             from pei_qspr.final_model import run;run()

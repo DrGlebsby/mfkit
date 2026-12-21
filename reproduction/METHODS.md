@@ -88,12 +88,16 @@ the epoch count: each fit retains its lowest-validation-MSE epoch, with patience
 complete corresponding train. Test and outer validation rows do not determine
 the stopping epoch. The architecture is not searched. For interpretation, the
 same architecture is trained on all 1213 structures for 187 epochs, as selected
-within the main benchmark train. Implementations: https://doi.org/10.1021/acs.jcim.5c02332.
+within the main benchmark train. Benchmark fits use two CPU threads per fit.
+The final interpretation fit uses one CPU thread. Implementations:
+https://doi.org/10.1021/acs.jcim.5c02332.
 
 ## Global and local SHAP
 
 Kernel SHAP explains the full-data final GPR. The background comprises 100
 weighted centres from shap.kmeans on the Dataset 1 descriptor population.
+The centre coordinates and cluster weights used in the article are supplied in
+`data/shap_background_centroids.csv` and used for both SHAP calculations.
 Five hundred structures are sampled with seed 43; 500 coalition samples and
 l1_reg=0 are used per global explanation. A cached exact posterior-mean solve
 is checked against the original predictor. SHAP additivity is verified.

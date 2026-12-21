@@ -6,20 +6,27 @@ and applies that model to copolymer Datasets 2 and 3. Targets and errors are in 
 
 ## Installation and complete calculation
 
-Use Python 3.12 and Git. Run from this directory:
+Use Python 3.12 and Git. Run from this directory in a fresh checkout. On Windows,
+create both environments under a short path to accommodate deep TensorFlow and
+PyTorch header paths. The checkout can live elsewhere.
 
 ```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install ..
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-py -3.12 -m venv .venv-chemprop
-.venv-chemprop\Scripts\python.exe -m pip install -r requirements-chemprop.txt
-.venv\Scripts\python.exe reproduce.py
+$mfkitEnvRoot = Join-Path $env:TEMP 'mfkit-021'
+$mfkitMainEnv = Join-Path $mfkitEnvRoot 'm'
+$mfkitGraphEnv = Join-Path $mfkitEnvRoot 'g'
+py -3.12 -m venv $mfkitMainEnv
+py -3.12 -m venv $mfkitGraphEnv
+$mfkitPython = Join-Path $mfkitMainEnv 'Scripts\python.exe'
+$mfkitGraphPython = Join-Path $mfkitGraphEnv 'Scripts\python.exe'
+& $mfkitPython -m pip install -r requirements.txt ..
+& $mfkitGraphPython -m pip install -r requirements-chemprop.txt
+& $mfkitPython reproduce.py --chemprop-python $mfkitGraphPython
 ```
 
 AutoGPR is pinned to the public source commit used for the calculations.
 The results report opens after completion; use `--no-show` for unattended runs.
 Matching checkpoints resume completed calculations. All outputs are generated in `results/`.
+Use a fresh checkout for this release if you have results from an earlier version.
 Chemprop runs in its separate environment. The launcher detects `.venv-chemprop`;
 `--chemprop-python PATH` can specify another Python executable.
 
@@ -91,15 +98,18 @@ uses three message-passing steps, hidden size 300, one 300-unit hidden readout
 layer, mean aggregation, batch size 64 and no dropout. Three inner folds within
 each training partition determine the epoch count. R² and MAE are reported on
 the main train/test split and five outer folds. The final model is refitted to
-all 1213 structures for 187 epochs and saved in
+all 1213 structures for 187 epochs using one CPU thread and saved in
 `results/dmpnn/results/models/full_dataset_interpretation_seed42/model.pt`.
 The final fit's settings and fitted values are in `results/final_model/`.
 
 ## SHAP and parent-polymer design
 
-Kernel SHAP uses 100 weighted k-means centres and 500 sampled Dataset 1
-structures, seed 43, 500 coalition samples and `l1_reg=0`. The cached exact GP
-mean and SHAP additivity are checked. **Figure 5 displays the top 11 descriptors.**
+Kernel SHAP uses the 100 weighted k-means centres from the article, stored in
+`data/shap_background_centroids.csv`. This fixed background preserves the article's
+centre rounding and cluster weights. The workflow recalculates SHAP values for
+500 sampled Dataset 1 structures, seed 43, with 500 coalition samples and
+`l1_reg=0`. The cached exact GP mean and SHAP additivity are checked.
+**Figure 5 displays the top 11 descriptors.**
 
 The PEI 0 record in Dataset 3 defines the parent structure for local SHAP.
 Its waterfall uses the same weighted background, `nsamples="auto"` and

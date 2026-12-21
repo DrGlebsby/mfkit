@@ -8,10 +8,11 @@ selection and fitted model settings.
 Use the pinned Python 3.12 reproduction environment. From the repository root:
 
 ```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install .
-.venv\Scripts\python.exe -m pip install -r reproduction/requirements.txt
-.venv\Scripts\python.exe pretrained/predict.py "*CC*"
+$mfkitMainEnv = Join-Path $env:TEMP 'mfkit-021\m'
+py -3.12 -m venv $mfkitMainEnv
+$mfkitPython = Join-Path $mfkitMainEnv 'Scripts\python.exe'
+& $mfkitPython -m pip install -r reproduction/requirements.txt .
+& $mfkitPython pretrained/predict.py "*CC*"
 ```
 
 The script reports Tg in °C and the latent posterior standard deviation.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- Document short Windows environment paths and pin setuptools for GPflow.
+- Record the installed MFKit source checksums during Dataset 2 validation.
+- Generate the Myerson map on clean checkouts before creating the figure manifest.
+- Train the final D-MPNN with one CPU thread, matching Figure 10 in the article.
+- Recalculate global and local SHAP using the article's archived k-means centres and weights.
+
 ## 0.2.0
 
 - Align descriptor generation with the revised polyimide study (162 descriptors).
